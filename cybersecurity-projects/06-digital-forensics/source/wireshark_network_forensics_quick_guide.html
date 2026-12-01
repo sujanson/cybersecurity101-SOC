@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", sans-serif; font-size: 7.4pt; line-height: 1.34; color: #1c2430; width: 210mm; height: 297mm; }
+.page { padding: 0 11mm 5mm; }
+header { background: #0d1b2a; color: #fff; margin: 0 -11mm; padding: 6.5mm 11mm 5mm; position: relative; }
+header:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.2mm; background: linear-gradient(90deg,#00b4d8,#2ec4b6,#ffb703); }
+h1 { font-family: "Inter Display","Inter"; font-weight: 800; font-size: 19pt; letter-spacing: .3px; }
+h1 span { color: #2ec4b6; }
+.sub { font-size: 8pt; color: #9fb3c8; margin-top: 1mm; letter-spacing: .6px; text-transform: uppercase; }
+.tags { position: absolute; right: 11mm; top: 7.5mm; text-align: right; }
+.tag { display: inline-block; font-size: 6.8pt; font-weight: 600; border: 1px solid #2ec4b6; color: #2ec4b6; border-radius: 9px; padding: .4mm 2.2mm; margin-left: 1mm; }
+.intro { margin: 3.2mm 0 2.6mm; font-size: 7.9pt; }
+.flow { display: flex; gap: 1.4mm; margin-bottom: 3mm; }
+.step { flex: 1; background: #eef6f8; border-radius: 2mm; padding: 1.6mm 2mm; position: relative; border-top: .8mm solid #00b4d8; }
+.step:nth-child(2){border-color:#2ec4b6} .step:nth-child(3){border-color:#ffb703} .step:nth-child(4){border-color:#fb8500} .step:nth-child(5){border-color:#8338ec}
+.step b { display: block; font-size: 7.6pt; } .step i { font-style: normal; color: #5a6878; font-size: 6.7pt; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; }
+h2 { font-size: 9pt; font-weight: 800; color: #0d1b2a; margin: 2mm 0 1mm; display: flex; align-items: center; gap: 1.6mm; }
+h2 .n { background: #0d1b2a; color: #fff; border-radius: 50%; width: 4.6mm; height: 4.6mm; display: inline-flex; align-items: center; justify-content: center; font-size: 7pt; }
+p, li { margin-bottom: .9mm; }
+ol, ul { padding-left: 3.6mm; }
+code, .c { white-space: nowrap; font-family: "DejaVu Sans Mono", monospace; font-size: 6.8pt; background: #eef1f5; padding: .1mm .9mm; border-radius: 1mm; color: #0b5f73; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 6.8pt; background: #0d1b2a; color: #c9f2ec; padding: 1.3mm 2mm; border-radius: 1.4mm; margin: .6mm 0 1.2mm; white-space: pre-wrap; }
+pre .k { color: #ffb703; }
+table { width: 100%; border-collapse: collapse; margin: .6mm 0 1.2mm; }
+td, th { padding: .7mm 1.4mm; text-align: left; vertical-align: top; border-bottom: 1px solid #e3e8ee; }
+th { background: #0d1b2a; color: #fff; font-size: 6.9pt; font-weight: 600; }
+tr:nth-child(even) td { background: #f7f9fb; }
+.box { border-radius: 1.8mm; padding: 1.6mm 2.2mm; margin: 1mm 0 1.4mm; }
+.find { background: #fff4e0; border-left: 1mm solid #fb8500; }
+.warn { background: #fdecec; border-left: 1mm solid #d62828; }
+.tip { background: #e8f7f5; border-left: 1mm solid #2ec4b6; }
+.concepts { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1.4mm; margin-top: 1mm; }
+.cc { background: #f3f5f9; border-radius: 1.6mm; padding: 1.4mm 1.8mm; font-size: 6.9pt; }
+.cc b { display: block; color: #0b5f73; font-size: 7.3pt; }
+.nist { display: flex; gap: 1mm; margin: .8mm 0; }
+.nist div { flex: 1; text-align: center; background: #0d1b2a; color: #fff; font-size: 6.6pt; padding: 1mm; border-radius: 1.2mm; }
+.nist div:nth-child(2){background:#0b5f73} .nist div:nth-child(3){background:#2a9d8f} .nist div:nth-child(4){background:#e9a03b}
+footer { margin-top: 2.2mm; padding-top: 1.6mm; border-top: 1px solid #dde3ea; font-size: 6.7pt; color: #5a6878; display: flex; justify-content: space-between; }
+a { color: #0077b6; text-decoration: none; }
+</style></head><body><div class="page">
+
+<header>
+  <h1>NETWORK FORENSICS <span>WIRESHARK</span></h1>
+  <div class="sub">A4 Quick Guide &nbsp;|&nbsp; Malware download investigation &nbsp;|&nbsp; Class practical</div>
+  <div class="tags"><span class="tag">Wireshark</span><span class="tag">VirusTotal</span><span class="tag">HxD</span></div>
+</header>
+
+<p class="intro"><b>What is network forensics?</b> Capturing and analysing network traffic to reconstruct what happened: who connected where, what was downloaded, and when. In this lab you <b>catch a malware download inside a packet capture</b>, extract the file, and verify it with a hex editor and VirusTotal.</p>
+
+<div class="flow">
+  <div class="step"><b>1 · Set up</b><i>Install tools, get the pcap</i></div>
+  <div class="step"><b>2 · Network</b><i>Wireshark: find the download</i></div>
+  <div class="step"><b>3 · Verify</b><i>Hex header + VirusTotal</i></div>
+  <div class="step"><b>4 · Context</b><i>Conversations, endpoints</i></div>
+  <div class="step"><b>5 · Report</b><i>Findings, hashes, timeline</i></div>
+</div>
+
+<div class="cols">
+<div>
+  <h2><span class="n">1</span>DOWNLOAD &amp; SET UP</h2>
+  <table>
+    <tr><th>Tool</th><th>Where / what to pick</th></tr>
+    <tr><td><b>Wireshark</b></td><td><a href="https://www.wireshark.org/download.html">wireshark.org/download</a> → Windows x64 installer. Accept <b>Npcap</b> during install.</td></tr>
+    <tr><td><b>Lab capture</b></td><td>GitHub <a href="https://github.com/NetsecExplained/Advanced-Wireshark-Network-Forensics">NetsecExplained/Advanced-Wireshark-Network-Forensics</a> → <a href="https://github.com/NetsecExplained/Advanced-Wireshark-Network-Forensics/raw/master/Scenario%201.pcapng"><span class="c">Scenario 1.pcapng</span></a> → <b>Download raw</b></td></tr>
+    <tr><td><b>HxD</b> / <b>VT</b></td><td><a href="https://mh-nexus.de/en/hxd/">mh-nexus.de/en/hxd</a> (hex editor) · <a href="https://www.virustotal.com">virustotal.com</a> (no install)</td></tr>
+  </table>
+
+  <h2><span class="n">2</span>NETWORK FORENSICS — WIRESHARK</h2>
+  <ol>
+    <li><b>Open</b> <span class="c">Scenario 1.pcapng</span> (File → Open).</li>
+    <li><b>Focus on the suspect host</b> — type in the display-filter bar:
+      <pre>ip.addr == 12.183.1.55</pre></li>
+    <li><b>Show only web requests</b> to spot downloads:
+      <pre>ip.addr == 12.183.1.55 <span class="k">&amp;&amp;</span> http.request</pre></li>
+    <li><b>Read the suspicious row:</b> source → destination IP, Host header, requested URI. Right-click → <b>Follow → HTTP Stream</b> for full context.</li>
+    <li><b>Extract the file:</b> File → Export Objects → HTTP → select <span class="c">pusk.exe</span> → Save (into a VM / quarantine folder).</li>
+  </ol>
+  <div class="box find"><b>Class finding:</b> <span class="c">12.183.1.55 → 46.161.20.66</span> &nbsp;<span class="c">GET /pusk.exe</span> from host <b>puskovayaustanovka.ru</b> (.ru → Russia). An internal PC downloaded an .exe over plain HTTP — a classic infection sign.</div>
+  <table>
+    <tr><th style="width:52%">Filter</th><th>Shows</th></tr>
+    <tr><td><span class="c">ip.src==X</span> <span class="c">ip.dst==X</span></td><td>From / to one address</td></tr>
+    <tr><td><span class="c">http.request</span></td><td>All HTTP requests (GET/POST)</td></tr>
+    <tr><td><span class="c">http.host contains ".ru"</span></td><td>Domain pattern match</td></tr>
+    <tr><td><span class="c">dns</span></td><td>Name lookups (sites visited)</td></tr>
+    <tr><td><span class="c">frame contains "MZ"</span></td><td>Packets carrying .exe files</td></tr>
+  </table>
+</div>
+
+<div>
+  <h2><span class="n">3</span>VERIFY THE FILE — HEX + VIRUSTOTAL</h2>
+  <ol>
+    <li><b>Check the real type:</b> open in HxD. First bytes <span class="c">4D 5A</span> (“MZ”) = Windows executable, whatever the extension says. (No HxD? Use the hex pane in Wireshark or FTK Imager.)</li>
+    <li><b>Hash it</b> (fingerprint of the exact file):
+      <pre>certutil -hashfile pusk.exe SHA256</pre></li>
+    <li><b>VirusTotal:</b> paste the hash in <b>Search</b> first; upload only if unknown. Read the detection ratio, threat labels and <b>Behavior</b> tab.</li>
+  </ol>
+  <div class="box find"><b>Class result:</b> threat categories <b>trojan · fakeav · downloader</b> — a fake antivirus that pulls more malware onto the machine.</div>
+  <div class="box warn"><b>Never run the sample.</b> Work in a VM. VirusTotal uploads are shared with security vendors — never upload real case files that contain private data.</div>
+
+  <h2><span class="n">4</span>SEE THE BIG PICTURE — STATISTICS</h2>
+  <table>
+    <tr><th style="width:42%">Menu</th><th>Answers…</th></tr>
+    <tr><td><b>Statistics → Conversations</b></td><td>Who talked to whom, and how much (sort by Bytes)</td></tr>
+    <tr><td><b>Statistics → Endpoints</b></td><td>Every IP in the capture — spot the odd one</td></tr>
+    <tr><td><b>Statistics → Protocol Hierarchy</b></td><td>Which protocols dominate the traffic</td></tr>
+    <tr><td><b>Statistics → HTTP → Requests</b></td><td>Every host + URL requested, in one list</td></tr>
+  </table>
+  <p><b>Name columns:</b> View → Name Resolution → <i>Resolve Network Addresses</i> shows hostnames instead of bare IPs.</p>
+  <div class="box tip"><b>Next step — disk evidence:</b> imaging a USB with FTK Imager and analysing it in Autopsy has its own sheet: <a href="https://github.com/sujanson/cybersecurity101-SOC/blob/main/cybersecurity-projects/06-digital-forensics/autopsy_disk_forensics_quick_guide.pdf"><b>Autopsy Disk Forensics Quick Guide</b></a>. RAM: <a href="https://github.com/sujanson/cybersecurity101-SOC/blob/main/cybersecurity-projects/06-digital-forensics/volatility3_memory_forensics_quick_guide.pdf"><b>Volatility 3 Quick Guide</b></a>.</div>
+  <h2><span class="n">!</span>TROUBLESHOOTING</h2>
+  <ul>
+    <li><b>Windows too slow for Wireshark</b> → use Kali (Wireshark preinstalled).</li>
+    <li><b>Filter bar turns red</b> → syntax error: use <span class="c">==</span> and straight quotes.</li>
+    <li><b>Export Objects empty</b> → traffic is HTTPS, or filter too narrow.</li>
+    <li><b>Hex editor won’t download</b> → use the hex pane in Wireshark/FTK.</li>
+  </ul>
+</div>
+</div>
+
+<h2><span class="n">5</span>KEY CONCEPTS FROM CLASS</h2>
+<div class="concepts">
+  <div class="cc"><b>Order of volatility</b>Collect what disappears first: CPU/cache → RAM → network state → disk → backups.</div>
+  <div class="cc"><b>Write blocker</b>Hardware/software bridge that lets you read a drive but blocks every write.</div>
+  <div class="cc"><b>Faraday bag</b>Blocks radio signals so a seized phone can’t be remotely wiped or changed.</div>
+  <div class="cc"><b>Metadata</b>“Data about data” — timestamps, author, GPS, created/modified/accessed times.</div>
+  <div class="cc"><b>Hash &amp; chain of custody</b>Hashes prove the copy is unchanged; custody log records who held evidence, when.</div>
+  <div class="cc"><b>Fileless malware</b>Runs in memory/scripts, leaves little on disk — why RAM capture matters.</div>
+  <div class="cc"><b>Deleted vs overwritten</b>Deleted files often recoverable (carving); overwritten data generally not. SSD TRIM reduces recovery.</div>
+  <div class="cc"><b>Mobile cases</b>Need phone extraction tools (e.g. ALEAPP, commercial suites); Autopsy reads some Android images.</div>
+</div>
+<p style="margin-top:1.6mm"><b>NIST SP 800-61 incident response lifecycle</b> (r2 shared in class; Rev 3, 2025, maps it to CSF 2.0):</p>
+<div class="nist"><div>Preparation</div><div>Detection &amp; Analysis</div><div>Containment · Eradication · Recovery</div><div>Post-Incident Activity</div></div>
+
+
+<footer><span><b>Remember:</b> a malicious-looking packet or file is a <i>lead</i>, not proof — confirm, hash, document.</span><span><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61</a> · <a href="https://www.wireshark.org/docs/">Wireshark docs</a></span></footer>
+</div></body></html>

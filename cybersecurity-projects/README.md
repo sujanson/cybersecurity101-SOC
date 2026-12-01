@@ -11,6 +11,7 @@ Setting up the lab first? See [`../lab-setup/`](../lab-setup/).
 | 03 | [Exploiting Metasploitable2](03-metasploitable2-exploitation/) | Metasploit, turning scan findings into access | Done |
 | 04 | [Web app security with DVWA](04-dvwa-web-security/) | XSS, SQL injection, Burp Suite, sqlmap | In progress |
 | 05 | [Wazuh SIEM setup](05-wazuh-siem/) | SIEM server, agents, alerts | In progress |
+| 06 | [Digital forensics: network, memory, disk](06-digital-forensics/) | Wireshark, VirusTotal, Volatility 3, FTK Imager, Autopsy | In progress |
 
 New project? Copy [`_template.md`](_template.md) into a new numbered folder.
 

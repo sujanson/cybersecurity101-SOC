@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", sans-serif; font-size: 7.4pt; line-height: 1.34; color: #1c2430; width: 210mm; height: 297mm; }
+.page { padding: 0 11mm 5mm; }
+header { background: #0d1b2a; color: #fff; margin: 0 -11mm; padding: 6.5mm 11mm 5mm; position: relative; }
+header:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.2mm; background: linear-gradient(90deg,#00b4d8,#2ec4b6,#ffb703); }
+h1 { font-family: "Inter Display","Inter"; font-weight: 800; font-size: 19pt; letter-spacing: .3px; }
+h1 span { color: #2ec4b6; }
+.sub { font-size: 8pt; color: #9fb3c8; margin-top: 1mm; letter-spacing: .6px; text-transform: uppercase; }
+.tags { position: absolute; right: 11mm; top: 7.5mm; text-align: right; }
+.tag { display: inline-block; font-size: 6.8pt; font-weight: 600; border: 1px solid #2ec4b6; color: #2ec4b6; border-radius: 9px; padding: .4mm 2.2mm; margin-left: 1mm; }
+.intro { margin: 3.2mm 0 2.6mm; font-size: 7.9pt; }
+.flow { display: flex; gap: 1.4mm; margin-bottom: 3mm; }
+.step { flex: 1; background: #eef6f8; border-radius: 2mm; padding: 1.6mm 2mm; position: relative; border-top: .8mm solid #00b4d8; }
+.step:nth-child(2){border-color:#2ec4b6} .step:nth-child(3){border-color:#ffb703} .step:nth-child(4){border-color:#fb8500} .step:nth-child(5){border-color:#8338ec}
+.step b { display: block; font-size: 7.6pt; } .step i { font-style: normal; color: #5a6878; font-size: 6.7pt; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; }
+h2 { font-size: 9pt; font-weight: 800; color: #0d1b2a; margin: 2mm 0 1mm; display: flex; align-items: center; gap: 1.6mm; }
+h2 .n { background: #0d1b2a; color: #fff; border-radius: 50%; width: 4.6mm; height: 4.6mm; display: inline-flex; align-items: center; justify-content: center; font-size: 7pt; }
+p, li { margin-bottom: .9mm; }
+ol, ul { padding-left: 3.6mm; }
+code, .c { white-space: nowrap; font-family: "DejaVu Sans Mono", monospace; font-size: 6.8pt; background: #eef1f5; padding: .1mm .9mm; border-radius: 1mm; color: #0b5f73; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 6.8pt; background: #0d1b2a; color: #c9f2ec; padding: 1.3mm 2mm; border-radius: 1.4mm; margin: .6mm 0 1.2mm; white-space: pre-wrap; }
+pre .k { color: #ffb703; }
+table { width: 100%; border-collapse: collapse; margin: .6mm 0 1.2mm; }
+td, th { padding: .7mm 1.4mm; text-align: left; vertical-align: top; border-bottom: 1px solid #e3e8ee; }
+th { background: #0d1b2a; color: #fff; font-size: 6.9pt; font-weight: 600; }
+tr:nth-child(even) td { background: #f7f9fb; }
+.box { border-radius: 1.8mm; padding: 1.6mm 2.2mm; margin: 1mm 0 1.4mm; }
+.find { background: #fff4e0; border-left: 1mm solid #fb8500; }
+.warn { background: #fdecec; border-left: 1mm solid #d62828; }
+.tip { background: #e8f7f5; border-left: 1mm solid #2ec4b6; }
+.concepts { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1.4mm; margin-top: 1mm; }
+.cc { background: #f3f5f9; border-radius: 1.6mm; padding: 1.4mm 1.8mm; font-size: 6.9pt; }
+.cc b { display: block; color: #0b5f73; font-size: 7.3pt; }
+.nist { display: flex; gap: 1mm; margin: .8mm 0; }
+.nist div { flex: 1; text-align: center; background: #0d1b2a; color: #fff; font-size: 6.6pt; padding: 1mm; border-radius: 1.2mm; }
+.nist div:nth-child(2){background:#0b5f73} .nist div:nth-child(3){background:#2a9d8f} .nist div:nth-child(4){background:#e9a03b}
+footer { margin-top: 2.2mm; padding-top: 1.6mm; border-top: 1px solid #dde3ea; font-size: 6.7pt; color: #5a6878; display: flex; justify-content: space-between; }
+a { color: #0077b6; text-decoration: none; }
+</style></head><body><div class="page">
+<header>
+  <h1>MEMORY FORENSICS <span>VOLATILITY 3</span></h1>
+  <div class="sub">A4 Quick Guide &nbsp;|&nbsp; Windows RAM analysis &nbsp;|&nbsp; Class practical</div>
+  <div class="tags"><span class="tag">FTK Imager</span><span class="tag">Python 3</span><span class="tag">Volatility 3</span></div>
+</header>
+
+<p class="intro"><b>What is memory forensics?</b> Examining a snapshot of a computer’s <b>RAM</b> to find evidence that never touches the disk: running processes, command lines, open files, network connections and injected code. <b>FTK Imager captures</b> the RAM; <b>Volatility 3 analyses</b> the saved image.</p>
+
+<div class="flow">
+  <div class="step"><b>1 · Install</b><i>Python + Volatility 3</i></div>
+  <div class="step"><b>2 · Capture</b><i>FTK Imager → memdump.mem</i></div>
+  <div class="step"><b>3 · Identify</b><i>OS info, process list</i></div>
+  <div class="step"><b>4 · Investigate</b><i>Handles, network, malfind</i></div>
+  <div class="step"><b>5 · Report</b><i>Save output, hash, notes</i></div>
+</div>
+
+<div class="cols">
+<div>
+  <h2><span class="n">1</span>DOWNLOAD &amp; INSTALL</h2>
+  <ol>
+    <li>Install <b>Python 3</b> from <a href="https://www.python.org/downloads/">python.org/downloads</a> (tick <b>Add to PATH</b>). Check:
+      <pre>python --version</pre></li>
+    <li>Open <a href="https://github.com/volatilityfoundation/volatility3/releases">Volatility 3 Releases</a> → version <b>2.28.2</b> → Assets → download <span class="c">volatility3-2.28.2-py3-none-any.whl</span></li>
+    <li>In Command Prompt, <span class="c">cd</span> to the folder with the wheel, then:
+      <pre>python -m pip install .\volatility3-2.28.2-py3-none-any.whl</pre></li>
+    <li>Download/extract the source from <a href="https://github.com/volatilityfoundation/volatility3">GitHub</a>. Open Command Prompt in the folder that contains <b>vol.py</b>.</li>
+  </ol>
+  <div class="box tip"><b>Shortcut:</b> after the pip install you can usually type <span class="c">vol -f memdump.mem windows.info</span> from any folder instead of <span class="c">python vol.py</span>.</div>
+
+  <h2><span class="n">2</span>CAPTURE RAM — FTK IMAGER</h2>
+  <ol>
+    <li>Right-click FTK Imager → <b>Run as administrator</b>.</li>
+    <li>File → <b>Capture Memory</b> → choose destination folder → name <span class="c">memdump.mem</span> → Capture.</li>
+    <li>Optional: tick <b>Include pagefile</b> (RAM swapped to disk).</li>
+    <li>Hash the dump straight away so you can prove it hasn’t changed:
+      <pre>certutil -hashfile memdump.mem SHA256</pre></li>
+  </ol>
+  <div class="box warn"><b>Capture RAM first.</b> It is the most volatile evidence: shutting down or rebooting the PC destroys it.</div>
+
+  <h2><span class="n">3</span>UNDERSTAND THE COMMAND</h2>
+  <table>
+    <tr><th style="width:40%">Part</th><th>Meaning</th></tr>
+    <tr><td><span class="c">python vol.py</span></td><td>Run Volatility’s Python script</td></tr>
+    <tr><td><span class="c">-f memdump.mem</span></td><td>Select the memory image to analyse</td></tr>
+    <tr><td><span class="c">windows.&lt;plugin&gt;</span></td><td>Which analysis to run (info, pslist…)</td></tr>
+    <tr><td><span class="c">--pid 9576</span></td><td>Limit output to one process ID</td></tr>
+    <tr><td><span class="c">| findstr /i "x"</span></td><td>Filter lines; <span class="c">/i</span> ignores letter case</td></tr>
+    <tr><td><span class="c">&gt; out.txt</span></td><td>Save output to a file for your report</td></tr>
+  </table>
+</div>
+
+<div>
+  <h2><span class="n">4</span>ANALYSE YOUR MEMORY DUMP</h2>
+  <p>Replace the path with your own. Use the <b>full path</b> if the dump isn’t in the current folder.</p>
+  <p><b>A. System information</b> — Windows version, architecture, kernel:</p>
+  <pre>python vol.py -f "C:\Users\Administrator\Desktop\memory\memdump.mem" windows.info</pre>
+  <p><b>B. Find Edge processes</b> — list processes, keep lines with “edge”:</p>
+  <pre>python vol.py -f memdump.mem windows.pslist <span class="k">|</span> findstr /i "edge"</pre>
+  <p><b>C. File handles for one process</b> — use a PID from <i>your</i> list:</p>
+  <pre>python vol.py -f memdump.mem windows.handles --pid 9576 <span class="k">|</span> findstr /i "File"</pre>
+  <p><b>D. Network artifacts</b> — connections recovered from memory:</p>
+  <pre>python vol.py -f memdump.mem windows.netstat</pre>
+
+  <h2><span class="n">+</span>MORE USEFUL PLUGINS</h2>
+  <table>
+    <tr><th style="width:40%">Plugin</th><th>Use it to…</th></tr>
+    <tr><td><span class="c">windows.pstree</span></td><td>See parent → child process tree</td></tr>
+    <tr><td><span class="c">windows.cmdline</span></td><td>Show the command each process ran with</td></tr>
+    <tr><td><span class="c">windows.dlllist --pid N</span></td><td>List DLLs loaded by a process</td></tr>
+    <tr><td><span class="c">windows.netscan</span></td><td>Scan for connections incl. closed ones</td></tr>
+    <tr><td><span class="c">windows.filescan</span></td><td>Find file objects present in RAM</td></tr>
+    <tr><td><span class="c">windows.malfind</span></td><td>Flag possible injected code</td></tr>
+  </table>
+  <div class="box find"><b>What looks suspicious?</b> A process with a wrong parent (e.g. <span class="c">cmd.exe</span> under Word), odd names like <span class="c">svch0st.exe</span>, executables in Temp/AppData, or connections to unknown foreign IPs.</div>
+
+  <h2><span class="n">!</span>TROUBLESHOOTING</h2>
+  <ul>
+    <li><b>Wheel install fails</b> → check the exact filename; run from the folder where the .whl is saved.</li>
+    <li><b>vol.py not found</b> → open the terminal in the extracted source folder.</li>
+    <li><b>File not found</b> → use the full path after <span class="c">-f</span>, in quotes.</li>
+    <li><b>Symbol table error / slow first run</b> → Volatility downloads Windows symbols; stay online the first time.</li>
+    <li><b>PID shows nothing</b> → use a PID from your own dump, not the class example.</li>
+  </ul>
+</div>
+</div>
+
+<h2><span class="n">5</span>KEY CONCEPTS</h2>
+<div class="concepts">
+  <div class="cc"><b>Volatile evidence</b>RAM is lost at power-off, so it is captured before disk imaging.</div>
+  <div class="cc"><b>PID / PPID</b>Process ID and its parent’s ID — used to build the process tree.</div>
+  <div class="cc"><b>Handle</b>A process’s reference to an OS object: file, registry key, mutex.</div>
+  <div class="cc"><b>Plugin</b>One Volatility analysis module, e.g. <span class="c">windows.pslist</span>.</div>
+  <div class="cc"><b>pslist vs psscan</b>pslist walks the active list; psscan also finds hidden/ended processes.</div>
+  <div class="cc"><b>Fileless malware</b>Lives only in memory/scripts, so RAM is often the only place to find it.</div>
+  <div class="cc"><b>Symbol tables</b>Map Windows kernel structures so Volatility can read the dump.</div>
+  <div class="cc"><b>Hash the dump</b>SHA-256 proves your analysis copy matches what you captured.</div>
+</div>
+
+<footer><span><b>Remember:</b> a process or connection is a <i>clue</i>, not proof. Never publish real memory dumps to GitHub — they hold private data.</span><span><a href="https://github.com/volatilityfoundation/volatility3/releases">Releases</a> · <a href="https://volatility3.readthedocs.io">Documentation</a></span></footer>
+</div></body></html>

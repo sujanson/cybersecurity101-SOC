@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", sans-serif; font-size: 7.4pt; line-height: 1.34; color: #1c2430; width: 210mm; height: 297mm; }
+.page { padding: 0 11mm 5mm; }
+header { background: #0d1b2a; color: #fff; margin: 0 -11mm; padding: 6.5mm 11mm 5mm; position: relative; }
+header:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.2mm; background: linear-gradient(90deg,#00b4d8,#2ec4b6,#ffb703); }
+h1 { font-family: "Inter Display","Inter"; font-weight: 800; font-size: 19pt; letter-spacing: .3px; }
+h1 span { color: #2ec4b6; }
+.sub { font-size: 8pt; color: #9fb3c8; margin-top: 1mm; letter-spacing: .6px; text-transform: uppercase; }
+.tags { position: absolute; right: 11mm; top: 7.5mm; text-align: right; }
+.tag { display: inline-block; font-size: 6.8pt; font-weight: 600; border: 1px solid #2ec4b6; color: #2ec4b6; border-radius: 9px; padding: .4mm 2.2mm; margin-left: 1mm; }
+.intro { margin: 3.2mm 0 2.6mm; font-size: 7.9pt; }
+.flow { display: flex; gap: 1.4mm; margin-bottom: 3mm; }
+.step { flex: 1; background: #eef6f8; border-radius: 2mm; padding: 1.6mm 2mm; position: relative; border-top: .8mm solid #00b4d8; }
+.step:nth-child(2){border-color:#2ec4b6} .step:nth-child(3){border-color:#ffb703} .step:nth-child(4){border-color:#fb8500} .step:nth-child(5){border-color:#8338ec}
+.step b { display: block; font-size: 7.6pt; } .step i { font-style: normal; color: #5a6878; font-size: 6.7pt; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; }
+h2 { font-size: 9pt; font-weight: 800; color: #0d1b2a; margin: 2mm 0 1mm; display: flex; align-items: center; gap: 1.6mm; }
+h2 .n { background: #0d1b2a; color: #fff; border-radius: 50%; width: 4.6mm; height: 4.6mm; display: inline-flex; align-items: center; justify-content: center; font-size: 7pt; }
+p, li { margin-bottom: .9mm; }
+ol, ul { padding-left: 3.6mm; }
+code, .c { white-space: nowrap; font-family: "DejaVu Sans Mono", monospace; font-size: 6.8pt; background: #eef1f5; padding: .1mm .9mm; border-radius: 1mm; color: #0b5f73; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 6.8pt; background: #0d1b2a; color: #c9f2ec; padding: 1.3mm 2mm; border-radius: 1.4mm; margin: .6mm 0 1.2mm; white-space: pre-wrap; }
+pre .k { color: #ffb703; }
+table { width: 100%; border-collapse: collapse; margin: .6mm 0 1.2mm; }
+td, th { padding: .7mm 1.4mm; text-align: left; vertical-align: top; border-bottom: 1px solid #e3e8ee; }
+th { background: #0d1b2a; color: #fff; font-size: 6.9pt; font-weight: 600; }
+tr:nth-child(even) td { background: #f7f9fb; }
+.box { border-radius: 1.8mm; padding: 1.6mm 2.2mm; margin: 1mm 0 1.4mm; }
+.find { background: #fff4e0; border-left: 1mm solid #fb8500; }
+.warn { background: #fdecec; border-left: 1mm solid #d62828; }
+.tip { background: #e8f7f5; border-left: 1mm solid #2ec4b6; }
+.concepts { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1.4mm; margin-top: 1mm; }
+.cc { background: #f3f5f9; border-radius: 1.6mm; padding: 1.4mm 1.8mm; font-size: 6.9pt; }
+.cc b { display: block; color: #0b5f73; font-size: 7.3pt; }
+.nist { display: flex; gap: 1mm; margin: .8mm 0; }
+.nist div { flex: 1; text-align: center; background: #0d1b2a; color: #fff; font-size: 6.6pt; padding: 1mm; border-radius: 1.2mm; }
+.nist div:nth-child(2){background:#0b5f73} .nist div:nth-child(3){background:#2a9d8f} .nist div:nth-child(4){background:#e9a03b}
+footer { margin-top: 2.2mm; padding-top: 1.6mm; border-top: 1px solid #dde3ea; font-size: 6.7pt; color: #5a6878; display: flex; justify-content: space-between; }
+a { color: #0077b6; text-decoration: none; }
+</style></head><body><div class="page">
+<header>
+  <h1>DISK FORENSICS <span>AUTOPSY</span></h1>
+  <div class="sub">A4 Quick Guide &nbsp;|&nbsp; USB drive analysis &nbsp;|&nbsp; Class practical</div>
+  <div class="tags"><span class="tag">Write blocker</span><span class="tag">FTK Imager</span><span class="tag">Autopsy 4</span></div>
+</header>
+
+<p class="intro"><b>What is disk forensics?</b> Making an exact, verified copy of a storage device and examining the <b>copy</b> for files, deleted data, browsing history and metadata. <b>FTK Imager</b> makes the image; <b>Autopsy</b> (a free GUI on The Sleuth Kit) analyses it. Never work on the original drive.</p>
+
+<div class="flow">
+  <div class="step"><b>1 · Preserve</b><i>Write-block, document</i></div>
+  <div class="step"><b>2 · Image</b><i>FTK Imager → .E01 + hash</i></div>
+  <div class="step"><b>3 · Case</b><i>New case, add data source</i></div>
+  <div class="step"><b>4 · Analyse</b><i>Ingest, deleted files, timeline</i></div>
+  <div class="step"><b>5 · Report</b><i>Tag evidence → HTML report</i></div>
+</div>
+
+<div class="cols">
+<div>
+  <h2><span class="n">1</span>DOWNLOAD &amp; INSTALL</h2>
+  <ol>
+    <li><a href="https://www.autopsy.com/download/">autopsy.com/download</a> → <b>Windows 64-bit .msi</b> → install with defaults (Java is bundled).</li>
+    <li>FTK Imager for imaging (class used <b>3.1.2</b>). Run both <b>as administrator</b> so they can see physical drives.</li>
+  </ol>
+
+  <h2><span class="n">2</span>PRESERVE &amp; IMAGE THE USB</h2>
+  <ol>
+    <li><b>Write-block</b> before plugging in: a hardware write blocker, or the Windows software block (Admin CMD), then re-plug the USB:
+      <pre>reg add HKLM\SYSTEM\CurrentControlSet\Control\StorageDevicePolicies /v WriteProtect /t REG_DWORD /d 1 /f</pre>
+      Set <span class="c">/d 0</span> afterwards to switch it off.</li>
+    <li>FTK Imager → File → <b>Create Disk Image</b> → <b>Physical Drive</b> → pick the USB → Add → <b>E01</b> → case no., examiner, notes → destination.</li>
+    <li>Tick <b>Verify images after they are created</b>. Source and image MD5/SHA1 must <b>match</b> — save the log for your report.</li>
+  </ol>
+  <div class="box tip"><b>Quick class option:</b> Autopsy can read the USB live as a <b>Local Disk</b>. Faster, but an image + hash is the proper, repeatable method.</div>
+
+  <h2><span class="n">3</span>CREATE THE CASE</h2>
+  <ol>
+    <li><b>New Case</b> → case name + base folder → case number, examiner.</li>
+    <li><b>Add Data Source</b> → host → type <b>Disk Image or VM File</b> → select the <span class="c">.E01</span> → time zone.</li>
+    <li>Choose <b>ingest modules</b> (below) → Finish. Results appear while it runs.</li>
+  </ol>
+  <table>
+    <tr><th style="width:40%">Ingest module</th><th>Finds…</th></tr>
+    <tr><td><b>Recent Activity</b></td><td>Web history, downloads, recent docs, USB use</td></tr>
+    <tr><td><b>Hash Lookup</b></td><td>Known-good (NSRL) or known-bad files</td></tr>
+    <tr><td><b>File Type ID</b></td><td>Real type from file signature</td></tr>
+    <tr><td><b>Extension Mismatch</b></td><td>Renamed files (a .jpg called .txt)</td></tr>
+    <tr><td><b>Embedded File Extractor</b></td><td>Files inside ZIP, DOCX, PDF</td></tr>
+    <tr><td><b>Picture Analyzer (EXIF)</b></td><td>Camera, date taken, GPS</td></tr>
+    <tr><td><b>Keyword Search</b></td><td>Words, emails, phone numbers, IPs</td></tr>
+    <tr><td><b>PhotoRec Carver</b></td><td>Files rebuilt from unallocated space</td></tr>
+  </table>
+</div>
+
+<div>
+  <h2><span class="n">4</span>WHERE TO LOOK IN AUTOPSY</h2>
+  <table>
+    <tr><th style="width:38%">Tree / menu</th><th>Use it to…</th></tr>
+    <tr><td><b>Data Sources</b></td><td>Browse folders like Explorer, incl. <span class="c">$OrphanFiles</span>, <span class="c">$CarvedFiles</span></td></tr>
+    <tr><td><b>Views → File Types</b></td><td>Group by extension or MIME type</td></tr>
+    <tr><td><b>Views → Deleted Files</b></td><td>Everything marked deleted (red X icon)</td></tr>
+    <tr><td><b>Data Artifacts</b></td><td>Web history, downloads, USB devices, programs</td></tr>
+    <tr><td><b>Analysis Results</b></td><td>Hash hits, mismatches, keyword hits, EXIF</td></tr>
+    <tr><td><b>Images/Videos</b></td><td>Gallery view of every picture and video</td></tr>
+    <tr><td><b>Timeline</b> (top bar)</td><td>What happened when — filter by date/type</td></tr>
+  </table>
+  <p><b>Bottom panel tabs</b> for any selected file: <b>Hex</b> (raw bytes / header), <b>Text</b>, <b>Application</b> (preview), <b>File Metadata</b> (MAC times, path, hash).</p>
+
+  <h2><span class="n">5</span>LAB TASKS TO TRY</h2>
+  <ol>
+    <li><b>Recover a deleted file:</b> Views → Deleted Files → select → check preview → right-click → <b>Extract File(s)</b>.</li>
+    <li><b>Spot a disguised file:</b> Analysis Results → Extension Mismatch → confirm header in the <b>Hex</b> tab (<span class="c">FF D8</span> = JPEG, <span class="c">4D 5A</span> = EXE, <span class="c">50 4B</span> = ZIP/DOCX).</li>
+    <li><b>Build a timeline:</b> open a file’s <b>File Metadata</b> → note Created / Modified / Accessed → check the Timeline around those times.</li>
+    <li><b>Keyword hunt:</b> Keyword Search (top right) → a name, email or word from the case.</li>
+  </ol>
+
+  <h2><span class="n">6</span>TAG &amp; REPORT</h2>
+  <ol>
+    <li>Right-click evidence → <b>Add File Tag</b> → <i>Notable Item</i> (add a comment saying why).</li>
+    <li><b>Generate Report</b> → <b>HTML</b> → tagged results only → open <span class="c">report.html</span>.</li>
+  </ol>
+  <div class="box tip"><b>No USB?</b> Make your own test: copy a few files to an old USB, delete some, rename a .jpg to .txt, then image it. Or download a practice image from <a href="https://cfreds.nist.gov/">NIST CFReDS</a>.</div>
+
+  <h2><span class="n">!</span>TROUBLESHOOTING</h2>
+  <ul>
+    <li><b>USB not listed</b> → run FTK Imager / Autopsy as administrator.</li>
+    <li><b>Ingest very slow</b> → untick modules you don’t need; Keyword Search and carving are heaviest.</li>
+    <li><b>Can’t write to USB later</b> → you left WriteProtect on; set it back to <span class="c">0</span>.</li>
+  </ul>
+</div>
+</div>
+
+<h2><span class="n">7</span>KEY CONCEPTS &amp; CLASS Q&amp;A</h2>
+<div class="concepts">
+  <div class="cc"><b>Allocated vs unallocated</b>Deleting usually only frees the space; the bytes stay until something overwrites them.</div>
+  <div class="cc"><b>File carving</b>Rebuilding files from raw unallocated space using headers/footers — no file system needed.</div>
+  <div class="cc"><b>MAC times</b>Modified, Accessed, Created (+ Changed) timestamps — the backbone of a timeline.</div>
+  <div class="cc"><b>E01 vs raw (dd)</b>E01 is compressed and stores case notes + hashes; raw is a plain bit-for-bit copy.</div>
+  <div class="cc"><b>Overwritten data?</b>Once overwritten, generally gone. Flash/SSD with TRIM can wipe deleted data quickly.</div>
+  <div class="cc"><b>Mobile cases</b>Need an extraction first (e.g. Android → ALEAPP; commercial tools); Autopsy has an Android Analyzer.</div>
+  <div class="cc"><b>Social-media cases</b>Clues come from browser/app data on the device; platform data needs a legal request.</div>
+  <div class="cc"><b>Chain of custody</b>Log who handled the evidence, when, and why — plus hashes at every step.</div>
+</div>
+
+<footer><span><b>Remember:</b> image first, hash always, analyse the copy. A deleted file is a <i>lead</i>, not proof of intent.</span><span><a href="https://www.autopsy.com/download/">Autopsy</a> · <a href="https://sleuthkit.org/autopsy/docs/user-docs/latest/">User guide</a> · <a href="https://cfreds.nist.gov/">CFReDS</a></span></footer>
+</div></body></html>
