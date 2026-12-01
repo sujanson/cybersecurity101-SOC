@@ -32,51 +32,6 @@
     <polygon points="1168,120 1147,156 1105,156 1084,120 1105,84 1147,84" fill="#0f2133" stroke="#2a425e" stroke-width="1.5"/>
     <polygon points="1105,156 1084,192 1042,192 1021,156 1042,120 1084,120" fill="#0f2133" stroke="url(#accent)" stroke-width="2"/>
     <polygon points="1042,193 1021,229 979,229 958,193 979,157 1021,157" fill="#0f2133" stroke="#2a425e" stroke-width="1.5"/>
-
-    <!-- Ubuntu: circle of friends (top) -->
-    <g transform="translate(1063,83)" stroke="#E95420" fill="#E95420">
-      <circle r="14.5" fill="none" stroke-width="2.4"/>
-      <line x1="0" y1="0" x2="0" y2="-14.5" stroke-width="2"/>
-      <line x1="0" y1="0" x2="-12.6" y2="7.3" stroke-width="2"/>
-      <line x1="0" y1="0" x2="12.6" y2="7.3" stroke-width="2"/>
-      <circle cx="0" cy="-14.5" r="4.2" stroke="none"/>
-      <circle cx="-12.6" cy="7.3" r="4.2" stroke="none"/>
-      <circle cx="12.6" cy="7.3" r="4.2" stroke="none"/>
-      <circle r="3" stroke="none"/>
-    </g>
-
-    <!-- Linux: Tux penguin (left) -->
-    <g transform="translate(1000,120)">
-      <path d="M-12,-5 C-12,-19 12,-19 12,-5 C12,10 8,20 0,20 C-8,20 -12,10 -12,-5 Z" fill="#1c1c1c"/>
-      <ellipse cx="0" cy="7" rx="8" ry="11" fill="#f7f7f2"/>
-      <circle cx="-3.4" cy="-8" r="2.6" fill="#fff"/>
-      <circle cx="3.4" cy="-8" r="2.6" fill="#fff"/>
-      <circle cx="-3.1" cy="-7.5" r="1.1" fill="#111"/>
-      <circle cx="3.1" cy="-7.5" r="1.1" fill="#111"/>
-      <polygon points="0,-6 -3,-2.5 3,-2.5" fill="#f6a21e"/>
-      <polygon points="-6,19 -10,25 -2,25" fill="#f6a21e"/>
-      <polygon points="6,19 2,25 10,25" fill="#f6a21e"/>
-    </g>
-
-    <!-- Wireshark: fin (right) -->
-    <g transform="translate(1126,120)">
-      <path d="M-13,12 L13,12 L6,-14 C2,-5 -6,3 -13,12 Z" fill="#1a9ed8"/>
-      <path d="M-13,12 L13,12 L6,-14 C2,-5 -6,3 -13,12 Z" fill="#ffffff" opacity="0.12"/>
-    </g>
-
-    <!-- Kali Linux (center) -->
-    <g transform="translate(1063,156)">
-      <text x="0" y="9" text-anchor="middle" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-size="30" font-weight="700" fill="#eef3f8">K</text>
-      <path d="M8,-13 C14,-11 15,-5 12,-1 C13,-6 11,-10 7,-11 Z" fill="#36e2b4"/>
-      <text x="0" y="22" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="7" letter-spacing="1" fill="#8aa0ba">KALI</text>
-    </g>
-
-    <!-- Terminal prompt (bottom) -->
-    <g transform="translate(1000,193)">
-      <rect x="-15" y="-11" width="30" height="22" rx="4" fill="#06101d" stroke="#2a425e" stroke-width="1.2"/>
-      <text x="-9" y="5" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#36e2b4">&gt;</text>
-      <rect x="0" y="2" width="8" height="2.4" fill="#36e2b4"/>
-    </g>
   </g>
 
   <!-- shield emblem -->
