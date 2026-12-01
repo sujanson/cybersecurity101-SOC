@@ -1,4 +1,4 @@
-# 00 · Lab setup (MacBook / Apple Silicon)
+# Lab setup (MacBook / Apple Silicon)
 
 Download links and basic settings for the whole lab. This is for a **MacBook with Apple Silicon (M1/M2/M3)**, which is ARM64 — so you want ARM64 images, not Intel/x86. Windows notes are at the bottom for reference.
 
@@ -56,13 +56,13 @@ qemu-img convert -O qcow2 Metasploitable.vmdk Metasploitable.qcow2
 - UTM can run **Windows 11 for ARM** virtualized at near-native speed on Apple Silicon.
 - Easiest path: UTM's gallery guide at https://docs.getutm.app/guides/windows/ walks through downloading the Windows 11 ARM image and the SPICE guest tools.
 - Settings: 4 GB RAM, 2–4 cores, 64 GB disk.
-- After install, set up logging as in [`road-to-soc/lessons/05-windows-logs.md`](../../road-to-soc/lessons/05-windows-logs.md): Sysmon, PowerShell logging, and the Wazuh agent.
+- After install, set up logging as in [`road-to-soc/lessons/05-windows-logs.md`](../road-to-soc/lessons/05-windows-logs.md): Sysmon, PowerShell logging, and the Wazuh agent.
 
 ## Networking (so attacks work but stay contained)
 
 - Give the VMs a shared network so Kali can reach the targets. In UTM, **Emulated VLAN / Shared Network** lets the VMs talk to each other and reach the internet through your Mac.
 - For a fully isolated setup (recommended once you start real attacks), use a **Host Only** network so nothing leaks to your home LAN.
-- Find each VM's IP with `ip a` (Linux) or `ipconfig` (Windows). Note them in [`TOOLKIT.md`](../../TOOLKIT.md).
+- Find each VM's IP with `ip a` (Linux) or `ipconfig` (Windows). Note them in [`TOOLKIT.md`](../TOOLKIT.md).
 
 ## After every install
 
