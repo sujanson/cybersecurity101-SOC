@@ -4,6 +4,7 @@ Hands-on work from my cybersecurity class and my home lab, in the order I did it
 
 | # | Project | Skills | Status |
 | --- | --- | --- | --- |
+| 00 | [Lab setup (MacBook)](00-lab-setup/) | UTM, Kali, Ubuntu, Metasploitable2, Windows — download links + settings | Reference |
 | 01 | [Network recon with nmap](01-nmap-recon/) | Host discovery, port and service scanning | In progress |
 | 02 | [Vulnerability scanning with Nessus](02-nessus-vulnerability-scan/) | Nessus Essentials, reading findings | Done |
 | 03 | [Exploiting Metasploitable2](03-metasploitable2-exploitation/) | Metasploit, turning scan findings into access | Done |
