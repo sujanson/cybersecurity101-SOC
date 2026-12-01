@@ -81,4 +81,28 @@ On Ubuntu run `hostnamectl`, `uptime`, `df -h /`, `free -h`, `who`, `ss -tulpn`,
 
 ### My notes
 
+**Hosts:** Kali (`kali`, arm64, QEMU/UTM VM) is the attacker; Ubuntu (`sujanserver`, `192.168.64.6`) runs my Wazuh SIEM.
+
+**`ss -tulpn` — Ubuntu was busier than Kali, because it's running Wazuh:**
+
+| Port | Service | Bound to | Reachable from network? |
+| --- | --- | --- | --- |
+| 1514 | Wazuh agent comms | 0.0.0.0 | yes |
+| 1515 | Wazuh agent enrollment | 0.0.0.0 | yes |
+| 55000 | Wazuh API | 0.0.0.0 | yes |
+| 443 | Wazuh dashboard (HTTPS) | 0.0.0.0 | yes |
+| 9200 / 9300 | Wazuh indexer | 127.0.0.1 | no (localhost only) |
+| 631 / 53 / 323 | CUPS / DNS / chrony | 127.0.0.1 | no |
+
+Kali had: 22 (SSH), 80 (web), 3306 (MySQL, localhost-only), 8834 (Nessus UI).
+
+**`ss` vs `nmap` — the key lesson:**
+- `ss` on the host = the full truth, every listener including localhost-only.
+- A plain `nmap` from Kali only scans the ~1000 most common ports, so it saw just 443. The Wazuh ports (1514/1515/55000) are uncommon high ports → need `nmap -p-` or name them explicitly (`-p 443,1514,1515,55000`, no spaces).
+- Localhost-bound ports (9200, 9300) never show to nmap from another machine — that's correct, they're not exposed.
+
+**Don't trust the SERVICE column:** plain nmap labels ports from a static table (IANA). Port 1514 showed as `fujitsu-dtcns`, but it's actually Wazuh — nmap just printed the registered name. Use `-sV` to probe, or `sudo ss -tulpn` on the host to see the real process.
+
+**Blue-team note:** a port scan isn't in normal logs (half-open SYN scan never completes) — detecting it needs a tool (firewall logging, Suricata → Wazuh). A wrong-username SSH login *does* log to `/var/log/auth.log` as `Failed password for invalid user ... from <IP>` — the "invalid user" + external source IP are the attacker tells (Wazuh rules 5710 / 5712).
+
 _..._
