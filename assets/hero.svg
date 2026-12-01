@@ -89,5 +89,9 @@
     <text x="436" y="294">Splunk</text>
     <rect x="536" y="276" width="150" height="26" rx="13" fill="#0f2133" stroke="#24364f"/>
     <text x="552" y="294">MITRE ATT&amp;CK</text>
+    <rect x="698" y="276" width="78" height="26" rx="13" fill="#0f2133" stroke="#24364f"/>
+    <text x="714" y="294">Nmap</text>
+    <rect x="788" y="276" width="116" height="26" rx="13" fill="#0f2133" stroke="#24364f"/>
+    <text x="804" y="294">Burp Suite</text>
   </g>
 </svg>
