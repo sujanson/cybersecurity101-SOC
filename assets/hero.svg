@@ -24,11 +24,59 @@
   <rect width="1200" height="180" rx="16" fill="url(#glow)"/>
   <rect x="1" y="1" width="1198" height="318" rx="15" fill="none" stroke="#24364f" stroke-width="2"/>
 
-  <!-- decorative hex ring, right side -->
-  <g opacity="0.22" stroke="url(#accent)" stroke-width="2" fill="none">
-    <polygon points="1040,70 1082,94 1082,142 1040,166 998,142 998,94"/>
-    <polygon points="1100,120 1134,140 1134,180 1100,200 1066,180 1066,140"/>
-    <polygon points="1030,180 1064,200 1064,240 1030,260 996,240 996,200"/>
+  <!-- tool honeycomb, right side -->
+  <g>
+    <!-- hex cells -->
+    <polygon points="1105,83 1084,119 1042,119 1021,83 1042,47 1084,47" fill="#0f2133" stroke="#2a425e" stroke-width="1.5"/>
+    <polygon points="1042,120 1021,156 979,156 958,120 979,84 1021,84" fill="#0f2133" stroke="#2a425e" stroke-width="1.5"/>
+    <polygon points="1168,120 1147,156 1105,156 1084,120 1105,84 1147,84" fill="#0f2133" stroke="#2a425e" stroke-width="1.5"/>
+    <polygon points="1105,156 1084,192 1042,192 1021,156 1042,120 1084,120" fill="#0f2133" stroke="url(#accent)" stroke-width="2"/>
+    <polygon points="1042,193 1021,229 979,229 958,193 979,157 1021,157" fill="#0f2133" stroke="#2a425e" stroke-width="1.5"/>
+
+    <!-- Ubuntu: circle of friends (top) -->
+    <g transform="translate(1063,83)" stroke="#E95420" fill="#E95420">
+      <circle r="14.5" fill="none" stroke-width="2.4"/>
+      <line x1="0" y1="0" x2="0" y2="-14.5" stroke-width="2"/>
+      <line x1="0" y1="0" x2="-12.6" y2="7.3" stroke-width="2"/>
+      <line x1="0" y1="0" x2="12.6" y2="7.3" stroke-width="2"/>
+      <circle cx="0" cy="-14.5" r="4.2" stroke="none"/>
+      <circle cx="-12.6" cy="7.3" r="4.2" stroke="none"/>
+      <circle cx="12.6" cy="7.3" r="4.2" stroke="none"/>
+      <circle r="3" stroke="none"/>
+    </g>
+
+    <!-- Linux: Tux penguin (left) -->
+    <g transform="translate(1000,120)">
+      <path d="M-12,-5 C-12,-19 12,-19 12,-5 C12,10 8,20 0,20 C-8,20 -12,10 -12,-5 Z" fill="#1c1c1c"/>
+      <ellipse cx="0" cy="7" rx="8" ry="11" fill="#f7f7f2"/>
+      <circle cx="-3.4" cy="-8" r="2.6" fill="#fff"/>
+      <circle cx="3.4" cy="-8" r="2.6" fill="#fff"/>
+      <circle cx="-3.1" cy="-7.5" r="1.1" fill="#111"/>
+      <circle cx="3.1" cy="-7.5" r="1.1" fill="#111"/>
+      <polygon points="0,-6 -3,-2.5 3,-2.5" fill="#f6a21e"/>
+      <polygon points="-6,19 -10,25 -2,25" fill="#f6a21e"/>
+      <polygon points="6,19 2,25 10,25" fill="#f6a21e"/>
+    </g>
+
+    <!-- Wireshark: fin (right) -->
+    <g transform="translate(1126,120)">
+      <path d="M-13,12 L13,12 L6,-14 C2,-5 -6,3 -13,12 Z" fill="#1a9ed8"/>
+      <path d="M-13,12 L13,12 L6,-14 C2,-5 -6,3 -13,12 Z" fill="#ffffff" opacity="0.12"/>
+    </g>
+
+    <!-- Kali: dragon mark (center) -->
+    <g transform="translate(1063,156)" fill="#eef3f8">
+      <path d="M-13,-13 C-4,-15 7,-9 9,0 C10,6 6,11 0,11 C5,7 5,1 0,-1 C-6,-3 -11,-7 -13,-13 Z"/>
+      <path d="M2,2 C8,4 12,9 11,15 C7,12 2,11 -2,13 C1,9 2,6 2,2 Z"/>
+      <circle cx="-7" cy="-8" r="1.5" fill="#0f2133"/>
+    </g>
+
+    <!-- Terminal prompt (bottom) -->
+    <g transform="translate(1000,193)">
+      <rect x="-15" y="-11" width="30" height="22" rx="4" fill="#06101d" stroke="#2a425e" stroke-width="1.2"/>
+      <text x="-9" y="5" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#36e2b4">&gt;</text>
+      <rect x="0" y="2" width="8" height="2.4" fill="#36e2b4"/>
+    </g>
   </g>
 
   <!-- shield emblem -->
