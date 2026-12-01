@@ -64,11 +64,11 @@
       <path d="M-13,12 L13,12 L6,-14 C2,-5 -6,3 -13,12 Z" fill="#ffffff" opacity="0.12"/>
     </g>
 
-    <!-- Kali: dragon mark (center) -->
-    <g transform="translate(1063,156)" fill="#eef3f8">
-      <path d="M-13,-13 C-4,-15 7,-9 9,0 C10,6 6,11 0,11 C5,7 5,1 0,-1 C-6,-3 -11,-7 -13,-13 Z"/>
-      <path d="M2,2 C8,4 12,9 11,15 C7,12 2,11 -2,13 C1,9 2,6 2,2 Z"/>
-      <circle cx="-7" cy="-8" r="1.5" fill="#0f2133"/>
+    <!-- Kali Linux (center) -->
+    <g transform="translate(1063,156)">
+      <text x="0" y="9" text-anchor="middle" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-size="30" font-weight="700" fill="#eef3f8">K</text>
+      <path d="M8,-13 C14,-11 15,-5 12,-1 C13,-6 11,-10 7,-11 Z" fill="#36e2b4"/>
+      <text x="0" y="22" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="7" letter-spacing="1" fill="#8aa0ba">KALI</text>
     </g>
 
     <!-- Terminal prompt (bottom) -->
