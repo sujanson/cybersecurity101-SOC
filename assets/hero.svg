@@ -1,0 +1,65 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="sujanson — Cybersecurity, road to SOC analyst">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a0f1e"/>
+      <stop offset="0.55" stop-color="#0d1b2a"/>
+      <stop offset="1" stop-color="#0a1522"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#36e2b4"/>
+      <stop offset="1" stop-color="#2fa8e0"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#36e2b4" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#36e2b4" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1b2b40" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)" opacity="0.5"/>
+  <rect width="1200" height="180" rx="16" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="15" fill="none" stroke="#24364f" stroke-width="2"/>
+
+  <!-- decorative hex ring, right side -->
+  <g opacity="0.22" stroke="url(#accent)" stroke-width="2" fill="none">
+    <polygon points="1040,70 1082,94 1082,142 1040,166 998,142 998,94"/>
+    <polygon points="1100,120 1134,140 1134,180 1100,200 1066,180 1066,140"/>
+    <polygon points="1030,180 1064,200 1064,240 1030,260 996,240 996,200"/>
+  </g>
+
+  <!-- shield emblem -->
+  <g transform="translate(70,96)">
+    <path d="M64 4 L116 24 V72 C116 108 94 128 64 140 C34 128 12 108 12 72 V24 Z"
+          fill="#0f2133" stroke="url(#accent)" stroke-width="3"/>
+    <path d="M44 70 l14 16 l28 -34" fill="none" stroke="url(#accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- name + tagline -->
+  <text x="230" y="130" font-family="'SF Mono','JetBrains Mono','Fira Code',Menlo,Consolas,monospace" font-size="76" font-weight="700" fill="url(#accent)" letter-spacing="2">sujanson</text>
+  <text x="232" y="172" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="23" fill="#9fb6cf" letter-spacing="3">CYBERSECURITY · ROAD TO SOC ANALYST</text>
+
+  <!-- terminal prompt line -->
+  <g transform="translate(232,210)">
+    <rect x="0" y="0" width="560" height="48" rx="8" fill="#060b16" stroke="#1f304a"/>
+    <text x="18" y="31" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="19" fill="#7fe9c4">sujanson@soc</text>
+    <text x="150" y="31" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="19" fill="#5e7493">:~$</text>
+    <text x="190" y="31" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="19" fill="#cdd9e8">./defend --oslo --2027</text>
+    <rect x="498" y="16" width="11" height="22" fill="#36e2b4"/>
+  </g>
+
+  <!-- small stack labels -->
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#8aa0ba">
+    <rect x="232" y="276" width="86" height="26" rx="13" fill="#0f2133" stroke="#24364f"/>
+    <text x="248" y="294">Wazuh</text>
+    <rect x="330" y="276" width="78" height="26" rx="13" fill="#0f2133" stroke="#24364f"/>
+    <text x="346" y="294">Linux</text>
+    <rect x="420" y="276" width="104" height="26" rx="13" fill="#0f2133" stroke="#24364f"/>
+    <text x="436" y="294">Splunk</text>
+    <rect x="536" y="276" width="150" height="26" rx="13" fill="#0f2133" stroke="#24364f"/>
+    <text x="552" y="294">MITRE ATT&amp;CK</text>
+  </g>
+</svg>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero.svg" alt="sujanson — Cybersecurity, road to SOC analyst" width="100%">
+</p>
+
 # Cybersecurity Journey 🛡️
 
 Hi, I'm **Sujan**, a developer based in Oslo working towards my first **SOC Analyst** role in 2027.
