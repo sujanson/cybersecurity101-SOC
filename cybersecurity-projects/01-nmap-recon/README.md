@@ -1,6 +1,7 @@
 # 01 · Network recon with nmap
 
 **Source:** home lab · **Tools:** nmap on Kali · **Targets:** Metasploitable2, Ubuntu
+**MITRE ATT&CK:** T1046 (Network Service Discovery) · **Sprint detection 1**
 
 ## Goal
 

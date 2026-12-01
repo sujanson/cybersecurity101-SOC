@@ -7,6 +7,7 @@ My plan to go from Linux beginner to an entry-level SOC Analyst job in Norway, s
 | Path | What's in it |
 | --- | --- |
 | [`ROADMAP.md`](ROADMAP.md) | The four phases with checkboxes I tick as I go |
+| [`30-day-sprint.md`](30-day-sprint.md) | December execution plan — the hands-on version of phases 1 and 2, day by day |
 | [`lessons/`](lessons/) | Six modules: terminal basics, system checks, text searching, Linux logs, Windows logs, Wazuh SIEM |
 | [`write-ups/`](write-ups/) | Incident reports from lab exercises (template included) |
 | [`cheat-sheet.md`](cheat-sheet.md) | Quick Linux vs PowerShell command reference |

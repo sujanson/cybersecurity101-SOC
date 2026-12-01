@@ -1,6 +1,7 @@
 # 04 · Web app security with DVWA
 
 **Source:** cybersecurity class (group sessions, Nov 2026) · **Tools:** DVWA, Burp Suite, sqlmap, Python http.server
+**MITRE ATT&CK:** T1190 (Exploit Public-Facing Application) · **Sprint detection 3**
 
 ## Goal
 
