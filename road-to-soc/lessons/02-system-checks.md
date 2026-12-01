@@ -17,12 +17,19 @@ A full disk stops logging = lost evidence. SOCs alert on it.
 ## 2.2 Memory and CPU
 
 ```bash
-free -h
+free -h                 # RAM: total, used, available (human-readable)
+free -m                 # same, in megabytes
+cat /proc/meminfo       # the full, detailed memory breakdown (where the numbers come from)
+grep -i memtotal /proc/meminfo   # just the total RAM line
+vmstat -s               # memory + system stats as a list
+sudo dmidecode -t memory | grep -i size   # physical RAM sticks (what UTM allocated)
 uptime            # uptime + load average
 nproc
 top               # Shift+M = by memory, Shift+P = by CPU
 htop
 ```
+
+`free -h` is the quick one. `/proc/meminfo` is a live file the kernel keeps updated — it's the source `free` reads from.
 
 ## 2.3 Processes
 
@@ -59,10 +66,14 @@ ping -c 4 8.8.8.8
 
 ```bash
 hostnamectl
-uname -a
+uname -a           # everything: kernel name, version, host, date, architecture
+uname -m           # just the machine architecture (aarch64 = ARM64 on Apple Silicon VMs)
+uname -r           # just the kernel release/version
 cat /etc/os-release
 systemctl list-units --type=service --state=running
 ```
+
+`uname -a` prints it all in one line; `-m` and `-r` pull out just the architecture or kernel when that's all you need. On your UTM VMs `uname -m` shows `aarch64` (ARM64) — that's why Metasploitable2 (x86) had to be emulated.
 
 ## Exercise 2: the 60-second host check
 
